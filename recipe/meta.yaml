@@ -1,5 +1,5 @@
 {% set name = "pyvistaqt" %}
-{% set version = "0.14.1" %}
+{% set version = "0.14.2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 704377a48aa2736a5bbd1572aafd31f9af72aff2f45e5dcc07167a07ab81bca9
+  sha256: 2dc6ed23a6f65dbe79c668b1e94810d942f73400e76f1ad9adbf1cf1aa341bfa
 
 build:
   noarch: python
