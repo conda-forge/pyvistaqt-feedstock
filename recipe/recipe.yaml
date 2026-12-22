@@ -1,0 +1,54 @@
+schema_version: 1
+
+context:
+  name: pyvistaqt
+  version: "0.14.2"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
+  sha256: 2dc6ed23a6f65dbe79c668b1e94810d942f73400e76f1ad9adbf1cf1aa341bfa
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools >=45
+    - setuptools_scm >=6.2
+  run:
+    - python >=${{ python_min }}
+    - pyvista >=0.43.7
+    - qtpy >=1.9.0
+
+tests:
+  - script:
+      - python -c "import pyvistaqt"
+      - python -c "from packaging.version import parse; import pyvistaqt; assert parse(pyvistaqt.__version__) == parse('${{ version }}'), pyvistaqt.__version__"
+    requirements:
+      run:
+        - packaging
+        - python ${{ python_min }}.*
+        - pyside6
+
+about:
+  homepage: https://github.com/pyvista/pyvistaqt
+  license: MIT
+  license_file: LICENSE
+  summary: A helper module for pyvista to enable you to plot using pyqt
+  documentation: http://qtdocs.pyvista.org
+
+extra:
+  recipe-maintainers:
+    - hoechenberger
+    - banesullivan
+    - akaszynski
+    - larsoner
+    - GuillaumeFavelier
